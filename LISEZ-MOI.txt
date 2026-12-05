@@ -1,0 +1,31 @@
+PATRIMOINE AI — MOBILE 0.1
+
+Cette version est une application web installable (PWA), et non une application App Store. Aucun compte ou API payante n'est nécessaire pour l'utiliser. Le code est statique : aucune donnée de cours n'est envoyée volontairement à un serveur. Le modèle et les bibliothèques de transcription sont téléchargés depuis Hugging Face et jsDelivr. Ces services reçoivent les requêtes habituelles de téléchargement, mais pas les fichiers audio transmis au moteur local.
+
+INSTALLER SUR IPHONE (hébergement gratuit possible)
+1. Sur ton ordinateur Windows, extrais le ZIP.
+2. Crée un compte GitHub gratuit si tu n'en as pas : https://github.com/
+3. Crée un nouveau dépôt public nommé patrimoine-ai. N'y dépose jamais de cours, d'audios ou de données personnelles : uniquement le code de l'application.
+4. Dans ce dépôt, Add file > Upload files. Dépose index.html, style.css, app.js, worker.js, sw.js, manifest.webmanifest et les deux icônes PNG directement à la racine. Clique Commit changes.
+5. Settings > Pages > Build and deployment > Source : Deploy from a branch. Sélectionne main et / (root), puis Save. Une fois la publication réussie, GitHub Pages fournit une adresse HTTPS. Ne devine pas l'adresse : copie celle affichée par GitHub.
+6. Ouvre cette adresse dans Safari sur ton iPhone. Partager > Sur l'écran d'accueil (ou Ajouter à l'écran d'accueil) > Ouvrir comme app web si proposé > Ajouter.
+7. Ouvre Patrimoine AI depuis son icône. Crée un cours et teste l'importation de texte.
+
+TRANSCRIPTION EXPÉRIMENTALE
+- Choisis un fichier audio court (1 à 3 minutes pour le premier essai). Cette version limite les fichiers à 10 minutes et 60 Mo. Un audio long peut déjà consommer beaucoup de mémoire pendant son décodage.
+- Sélectionne la langue, puis Transcrire sur cet appareil. Le modèle Whisper tiny multilingue est téléchargé au premier usage. Laisse l'application au premier plan et l'écran allumé. Le cache du navigateur peut être effacé et nécessiter un nouveau téléchargement.
+- Relis le résultat et clique Ajouter la transcription au cours. Le modèle tiny peut faire des erreurs, particulièrement sur des noms propres ou du vocabulaire spécialisé.
+- Si le microphone est autorisé, tu peux enregistrer un extrait et le télécharger. L'audio lui-même n'est pas conservé dans la bibliothèque. Privilégie Dictaphone pour les cours longs.
+
+TEXTES ET SAUVEGARDE
+- Les formats TXT, MD, SRT et VTT peuvent être importés directement. Pour Word/PDF, copie-colle le texte ou exporte-le au format TXT. Les notes sont manuelles dans cette version.
+- Les transcriptions, l'historique des corrections et les notes sont stockés sur l'appareil (localStorage, quota limité). Fais des sauvegardes JSON régulièrement et conserve-les dans Fichiers ou sur ton PC. La restauration remplace la bibliothèque actuelle. Aucun transfert ou synchronisation automatique avec le PC ou la version Windows existante.
+- L'interface et l'importation de textes peuvent fonctionner hors ligne après mise en cache. La disponibilité hors ligne du modèle et du moteur de transcription n'est pas garantie par Safari.
+
+TEST WINDOWS SANS HÉBERGEMENT
+Si Python est déjà installé : ouvre un terminal dans le dossier décompressé, exécute py -m http.server 8000, puis ouvre http://localhost:8000 sur le PC. Ce test local ne remplace pas l'hébergement HTTPS pour iPhone.
+
+LIMITES
+Prototype non testé sur iPhone réel. Pas de génération de notes par IA, d'importation Word/PDF natif, de synchronisation, de transcription fiable des cours entiers ni de chiffrement propre à l'application. Les dépendances et modèles sont libres d'accès ; aucun frais de transcription par minute, mais matériel, stockage et connexion habituels nécessaires. Les permissions d'enregistrement restent à respecter.
+
+Sources : https://support.apple.com/guide/iphone/iphea86e5236/ios ; https://huggingface.co/docs/transformers.js/en/api/pipelines ; https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
