@@ -1,17 +1,14 @@
-PATRIMOINE AI — VERSION MOBILE 0.4
+PATRIMOINE AI — Version mobile 0.5
 
-1. Exporte la bibliothèque actuelle (.json) avant toute mise à jour.
-2. Décompresse ce ZIP. Importe à la racine du dépôt GitHub les cinq fichiers suivants :
-   index.html, app-v4.js, office.js, worker-v3.js, sw.js.
-   Ne supprime pas les fichiers style.css, manifest.webmanifest et les icônes existants.
-3. Commit changes, puis vérifie que le déploiement GitHub Pages a réussi.
-4. Ferme et rouvre l'application (actualise Safari si nécessaire). Le pied de page doit indiquer 0.4.
-5. Ouvre un cours > Documents du cours > Importer Word ou PowerPoint.
+1. Dans l'ancienne version, exporte ta bibliothèque (.json) avant toute mise à jour.
+2. Décompresse ce ZIP. Importe tous les fichiers de ce dossier à la racine du dépôt patrimoine-ai, sauf ce mode d'emploi. Ne mets jamais tes cours sur GitHub.
+3. Valide les changements (Commit changes), puis rouvre l'application après le déploiement. Vérifie la mention Version mobile 0.5 en bas de page. Si elle reste en 0.4, recharge Safari et ferme/réouvre l'application. Ne supprime pas les données du navigateur sans sauvegarde.
+4. Les données existantes restent dans le même stockage local. Si nécessaire, restaure le JSON depuis le même navigateur/application.
 
-Les DOCX et PPTX sont analysés localement. Le texte du corps Word (y compris les tableaux),
-le texte des diapositives et les notes du présentateur accessibles sont sauvegardés avec le cours.
-Les originaux, images, graphiques et la mise en page ne sont pas sauvegardés. Conserve les originaux
-séparément dans Fichiers. Les anciens formats DOC et PPT doivent être convertis en DOCX/PPTX.
-L'export du cours et de la bibliothèque inclut les textes extraits. Le stockage navigateur reste limité.
-Le moteur audio est celui de la version 0.3 ; sa compatibilité iPhone reste à valider.
-Aucun service payant ni upload des documents vers un serveur.
+Nouveautés : PDF texte (pages numérotées), affichage du dernier résultat, copie/export des transcriptions, actions de préparation d'un dossier de cours, stockage des notes finalisées. Le PDF utilise PDF.js chargé depuis un CDN ; le document n'est pas envoyé. Pas d'OCR, pas de conservation des images ou du fichier original. Un accès Internet peut être nécessaire pour charger les bibliothèques et modèles.
+
+Exploiter mon cours : sélectionne une action, prépare le dossier (sources et consigne), copie ou exporte le texte. Si tu choisis d'utiliser une IA externe, tu dois lui transmettre toi-même le dossier. Aucune IA générative locale n'est intégrée à cette version. Les notes finalisées peuvent être collées et conservées dans l'application.
+
+Audio : méthode de secours expérimentale de remuxage AAC/M4A par segments, avec décodage Web Audio. Si le codec ne fonctionne pas, le mode classique reste limité à 10 min. Pour reprendre après interruption, sélectionne le même fichier dans le même cours. Les résultats partiels sont indiqués. Garde l'écran allumé et l'application au premier plan. Teste d'abord un audio M4A de 11 à 15 minutes. Ne supprime pas l'original.
+
+Vérifications : syntaxe JavaScript et cohérence des fichiers. Le test navigateur local a été bloqué par l'environnement ; le PDF et les audios longs ne sont pas validés en conditions réelles sur iPhone.
