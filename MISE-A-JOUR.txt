@@ -1,14 +1,13 @@
-PATRIMOINE AI — Version mobile 0.5
+PATRIMOINE AI — VERSION MOBILE 0.12
 
-1. Dans l'ancienne version, exporte ta bibliothèque (.json) avant toute mise à jour.
-2. Décompresse ce ZIP. Importe tous les fichiers de ce dossier à la racine du dépôt patrimoine-ai, sauf ce mode d'emploi. Ne mets jamais tes cours sur GitHub.
-3. Valide les changements (Commit changes), puis rouvre l'application après le déploiement. Vérifie la mention Version mobile 0.5 en bas de page. Si elle reste en 0.4, recharge Safari et ferme/réouvre l'application. Ne supprime pas les données du navigateur sans sauvegarde.
-4. Les données existantes restent dans le même stockage local. Si nécessaire, restaure le JSON depuis le même navigateur/application.
+1. Exporte la bibliothèque JSON depuis la version précédente, par précaution.
+2. Décompresse ce ZIP et téléverse tous les fichiers à la racine du dépôt GitHub existant. Ne change pas l'adresse du site afin de conserver le stockage local.
+3. Ouvre le site avec ?v=12 et vérifie le pied de page « Version mobile 0.12 ».
+4. Dans Assistant académique, saisis une question sur un cours. Choisis « Uniquement mes cours », Qwen 0.5B et CPU, puis « Répondre avec l’IA locale ». Le premier lancement nécessite Internet et un téléchargement important. Garde Safari ouvert, de préférence sous alimentation et Wi-Fi.
+5. Si le test est stable, teste Qwen 1.5B. WebGPU est expérimental ; en cas d'erreur, reviens au CPU. L'IA locale et Whisper ne doivent pas fonctionner simultanément. Le worker est libéré après chaque analyse.
+6. Pour approfondir avec Internet, choisis le mode de recherche externe et saisis des mots-clés publics. Seuls ces mots-clés sont envoyés aux catalogues. Les résultats disponibles avec résumé ou description sont utilisés dans la réponse ; les notices seules sont exclues des preuves. Les réponses et leurs références peuvent être exportées ou ajoutées aux notes finalisées. Pour conserver durablement une référence, utilise aussi la recherche documentaire et enregistre-la dans un cours.
+7. Pour générer les notes d'un cours, utilise « Générer ces notes avec l'IA locale ». Les longs documents sont analysés par parties (60 parties maximum par exécution ; sélectionne un cours plus petit si nécessaire). Ce résultat n'est pas une synthèse globale unique. Les citations, faits et raisonnements doivent être vérifiés. L'historique de conversation est temporaire ; exporte ou sauvegarde les réponses.
 
-Nouveautés : PDF texte (pages numérotées), affichage du dernier résultat, copie/export des transcriptions, actions de préparation d'un dossier de cours, stockage des notes finalisées. Le PDF utilise PDF.js chargé depuis un CDN ; le document n'est pas envoyé. Pas d'OCR, pas de conservation des images ou du fichier original. Un accès Internet peut être nécessaire pour charger les bibliothèques et modèles.
+Aucune clé API ni facturation de génération. Modèles Qwen téléchargés depuis Hugging Face, via Transformers.js 3.8.1. Le stockage navigateur reste limité, et les catalogues publics peuvent être indisponibles. L'accès au texte intégral des publications nécessite encore leur importation. Le moteur ne s'entraîne pas sur tes cours ; il reçoit les passages pertinents comme contexte. Qualité et compatibilité iPhone non validées : ChatGPT reste disponible via transfert manuel. Les fonctions de la V11 sont conservées.
 
-Exploiter mon cours : sélectionne une action, prépare le dossier (sources et consigne), copie ou exporte le texte. Si tu choisis d'utiliser une IA externe, tu dois lui transmettre toi-même le dossier. Aucune IA générative locale n'est intégrée à cette version. Les notes finalisées peuvent être collées et conservées dans l'application.
-
-Audio : méthode de secours expérimentale de remuxage AAC/M4A par segments, avec décodage Web Audio. Si le codec ne fonctionne pas, le mode classique reste limité à 10 min. Pour reprendre après interruption, sélectionne le même fichier dans le même cours. Les résultats partiels sont indiqués. Garde l'écran allumé et l'application au premier plan. Teste d'abord un audio M4A de 11 à 15 minutes. Ne supprime pas l'original.
-
-Vérifications : syntaxe JavaScript et cohérence des fichiers. Le test navigateur local a été bloqué par l'environnement ; le PDF et les audios longs ne sont pas validés en conditions réelles sur iPhone.
+Documentation : https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct ; https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct ; https://huggingface.co/docs/transformers.js/v3.8.1/en/pipelines

@@ -1,0 +1,9 @@
+import {MODELS} from './local-ai-v12.mjs';
+let gen=null,loaded='',busy=false;
+self.onmessage=async({data:d})=>{if(busy)return;busy=true;try{
+ const model=MODELS[d.model];if(!model)throw Error('Modèle inconnu.');const device=d.device==='webgpu'?'webgpu':'wasm';const key=model+'|'+device;
+ if(loaded!==key||!gen){if(gen)await gen.dispose();gen=null;self.postMessage({id:d.id,status:'Chargement du modèle local…'});const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;env.useBrowserCache=true;env.backends.onnx.wasm.numThreads=1;gen=await pipeline('text-generation',model,{device,dtype:'q4',progress_callback:p=>{if(p.status==='progress'&&p.progress!=null)self.postMessage({id:d.id,status:`Téléchargement ${p.file||''} : ${Math.round(p.progress)} %`});}});loaded=key;}
+ const prompt=gen.tokenizer.apply_chat_template(d.messages,{tokenize:false,add_generation_prompt:true});const encoded=gen.tokenizer(prompt,{add_special_tokens:false});const count=encoded.input_ids.dims.at(-1);if(count>4096)throw Error(`Contexte trop long (${count} jetons). Réduis le périmètre ou les extraits.`);
+ self.postMessage({id:d.id,status:`Génération locale · ${count} jetons d’entrée…`});const {TextStreamer}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');const streamer=new TextStreamer(gen.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:t=>self.postMessage({id:d.id,delta:t})});
+ const result=await gen(d.messages,{max_new_tokens:d.maxTokens||512,do_sample:false,streamer,return_full_text:false});let text=result[0]?.generated_text;if(Array.isArray(text))text=text.filter(m=>m.role==='assistant').at(-1)?.content;if(typeof text!=='string'||!text.trim())throw Error('Le modèle n’a produit aucun texte.');self.postMessage({id:d.id,text:text.trim()});
+ }catch(e){self.postMessage({id:d.id,error:String(e.message||e)});}finally{busy=false;}};
