@@ -1,0 +1,7 @@
+PATRIMOINE AI — MOBILE 0.2 — MISE À JOUR EXPÉRIMENTALE
+
+1. Dans l’application existante, exporter la bibliothèque et conserver le JSON.
+2. Dans GitHub, déposer les quatre fichiers index.html, app.js, worker.js, sw.js à la racine du dépôt existant et confirmer le remplacement (Commit changes). Ne jamais déposer le JSON ou les audios.
+3. Après publication, fermer et rouvrir l’application. Le pied de page doit afficher Version mobile 0.2. Si nécessaire ouvrir l’adresse complète dans Safari et actualiser. Ne pas effacer les données du site.
+4. Tester un audio de 30 secondes, puis 1 minute. Les segments de 8 secondes sont traités successivement et ajoutés automatiquement au cours. Le texte comporte des repères temporels approximatifs. Réimporte le même audio dans le même cours après une interruption pour reprendre. Le modèle Whisper tiny est inchangé.
+5. Le décodage entier reste nécessaire pour M4A et MP3. Limites maintenues : 10 minutes et 60 Mo. Pas de garantie de fonctionnement pour des fichiers longs, ni en arrière-plan. Les coupures peuvent affecter la précision. Aucun test sur iPhone réel n’a été effectué.
