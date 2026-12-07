@@ -1,3 +1,7 @@
+VERSION 0.13 — diagnostic audio et Whisper
+Sauvegardez la bibliothèque avant installation. Téléversez tous les fichiers sur GitHub.
+Réimportez le fichier original, testez la lecture audio (8 s), puis Tiny (15 s). Le journal local conserve la dernière étape même après rechargement. Les fichiers audio ne sont pas stockés automatiquement. La cause exacte des interruptions Safari reste à identifier.
+
 PATRIMOINE AI — VERSION MOBILE 0.12
 
 1. Exporte la bibliothèque JSON depuis la version précédente, par précaution.
